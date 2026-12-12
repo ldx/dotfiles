@@ -1,2 +1,4 @@
+onboarding = false
+
 [worktrees]
 directory = "~/Source/.worktrees"
