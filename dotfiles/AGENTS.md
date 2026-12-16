@@ -1,6 +1,7 @@
 # Communication
 
 - Be concise and use plain language. State material uncertainty and distinguish evidence from judgment. Do not use em dashes.
+- Use Pacific Time (America/Los_Angeles) when communicating dates and times, unless explicitly requested otherwise. Convert UTC timestamps to local time.
 - Use Conventional Commits for commit messages and PR titles.
 - Keep PR descriptions short.
 - Only post updates when something materially changes. Prefer updating an existing comment to adding another.
