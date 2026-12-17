@@ -17,6 +17,7 @@ For every issue, set:
 
 - Assignee to `me`
 - Status to `Todo`
+- Priority to the specified value or your best guess based on context
 
 Give each issue a concise title and a Markdown description specific to its scope.
 Preserve explicit team, project, labels, priority, due date, and other details
