@@ -1,0 +1,12 @@
+[Unit]
+Description=Shared Chrome DevTools MCP connection
+
+[Service]
+Type=exec
+ExecStart=/usr/bin/env node %h/.local/share/chrome-mcp/server.mjs
+Restart=always
+RestartSec=3s
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=default.target

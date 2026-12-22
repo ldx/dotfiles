@@ -11,6 +11,7 @@ Read [`../SETUP.md`](../SETUP.md) first.
 - Stock GNOME couples the vertical three-finger Overview direction to natural scrolling: with normal scrolling, three fingers down opens the Overview. If three fingers up must open the Overview while normal scrolling remains enabled, obtain explicit approval for a compatible gesture extension before installing it; record its exact source and version.
 - Use the system's native notification, lock-screen, display, network, and power behavior. Use the approved Clipboard Indicator exception below for clipboard history.
 - Set Ghostty as the preferred terminal and Chrome as the default browser when supported by the desktop settings.
+- Set up the [shared Chrome MCP connection](mcp.md#shared-chrome-connection) with OpenBSD netcat and the systemd user service.
 - When Ghostty is installed from a standalone upstream binary, install the matching release's official `images/gnome` assets in `~/.local/share/icons/hicolor/` under the `com.mitchellh.ghostty` icon ID. Add `Icon=com.mitchellh.ghostty` to `~/.local/share/applications/com.mitchellh.ghostty.desktop`, then refresh the local GTK icon cache and desktop database. Do not use a generic terminal icon or third-party artwork.
 - Configure the keyboard so Caps Lock sends Escape.
 - On PC keyboards, configure both Alt keys as AltGr for easy access to characters such as `[]`, `{}`, and `;`.

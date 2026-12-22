@@ -1,8 +1,8 @@
 {
   "mcpServers": {
     "chrome-user-profile": {
-      "command": "npx",
-      "args": ["-y", "chrome-devtools-mcp@latest", "--autoConnect"]
+      "command": "/bin/sh",
+      "args": ["~/.local/share/chrome-mcp/connect.sh"]
     },
     "chrome-isolated": {
       "command": "npx",

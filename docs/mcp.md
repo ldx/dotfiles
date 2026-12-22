@@ -3,7 +3,8 @@
 Pi uses its built-in MCP support. Do not load `pi-mcp-adapter` alongside it.
 
 1. Install `uv` and ensure `uvx` is on Pi's PATH.
-2. Use `dotfiles/.config/mcp/mcp.json` as the non-secret template for
+2. [Set up the shared Chrome connection](#shared-chrome-connection).
+   Use `dotfiles/.config/mcp/mcp.json` as the non-secret template for
    `~/.pi/agent/mcp.json`. On an existing machine, merge server definitions into
    that file, preserving local-only servers, credentials, and other local settings.
    Pi does not automatically load `~/.config/mcp/mcp.json`.
@@ -48,6 +49,51 @@ Pi uses its built-in MCP support. Do not load `pi-mcp-adapter` alongside it.
    changes. Run `pi mcp list` or `/mcp` to check connections. Complete Google
    authorization in your browser when requested by Workspace tools, then test
    inbox, file, document, and calendar reads.
+
+## Shared Chrome connection
+
+`chrome-user-profile` uses a per-user service to keep one Chrome debugging
+connection across Pi sessions. Each client has its own MCP session and file
+roots. The browser and its signed-in tabs are shared. Any process running as
+your user can use the private Unix socket while the service is running.
+`chrome-isolated` is separate.
+
+After applying the dotfiles overlay, install Node.js LTS and npm. On Linux,
+install OpenBSD netcat (`sudo apt install netcat-openbsd` on Debian) and make
+sure `node` is on the systemd user service's PATH, not just your shell's.
+
+```sh
+dir="$HOME/.local/share/chrome-mcp"
+chmod 700 "$dir"
+npm ci --prefix "$dir" --ignore-scripts
+```
+
+**macOS:** The first Pi client starts the bridge on demand. Start Pi from a
+host allowed to access Google Chrome in System Settings under
+**Privacy & Security > Files & Folders**. If macOS denies access to
+`DevToolsActivePort`, check this permission for the host that started the
+bridge, then stop the bridge and reload Pi from the authorized host.
+
+**Linux:** Enable the systemd user service at login:
+
+```sh
+systemctl --user daemon-reload
+systemctl --user enable --now chrome-mcp.service
+```
+
+Enable remote debugging at `chrome://inspect/#remote-debugging`. Reload Pi and
+click **Allow** on the first authenticated browser request. Chrome may ask
+again after a disconnect or restart. Closing Pi does not revoke access.
+
+Check the connection with `/mcp` in Pi. After changing the server, run
+`npm ci` as above, restart the service and reload Pi. The dependency is pinned
+because the bridge uses Chrome DevTools MCP's internal browser manager and
+transport. Verify these imports on upgrades.
+
+- Linux: `systemctl --user status chrome-mcp`, `systemctl --user restart chrome-mcp`
+  or `systemctl --user disable --now chrome-mcp` to stop and disable it.
+- macOS: stop with `pkill -u "$(id -u)" -f '^[^ ]*/node .*/[.]local/share/chrome-mcp/server[.]mjs$'`.
+  The next Pi connection starts it again.
 
 ## Local configuration and migration
 

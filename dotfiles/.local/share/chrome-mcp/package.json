@@ -1,0 +1,7 @@
+{
+  "name": "local-chrome-mcp",
+  "private": true,
+  "dependencies": {
+    "chrome-devtools-mcp": "1.17.0"
+  }
+}
