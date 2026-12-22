@@ -1,4 +1,9 @@
 #!/bin/sh
+if [ -z "${T3CODE_THREAD_ID:-}" ] && [ "${HERDR_ENV:-}" != 1 ]; then
+    echo "Chrome MCP requires T3 or Herdr" >&2
+    exit 1
+fi
+
 dir="$HOME/.local/share/chrome-mcp"
 case "$(uname -s)" in
     Darwin) exec node "$dir/connect-macos.mjs" ;;

@@ -54,9 +54,11 @@ Pi uses its built-in MCP support. Do not load `pi-mcp-adapter` alongside it.
 
 `chrome-user-profile` uses a per-user service to keep one Chrome debugging
 connection across Pi sessions. Each client has its own MCP session and file
-roots. The browser and its signed-in tabs are shared. Any process running as
-your user can use the private Unix socket while the service is running.
-`chrome-isolated` is separate.
+roots. The browser and its signed-in tabs are shared.
+
+The connector requires a nonempty `T3CODE_THREAD_ID` or `HERDR_ENV=1`. This
+prevents accidental use, not direct access to the socket by other processes
+running as your user. `chrome-isolated` is unaffected.
 
 After applying the dotfiles overlay, install Node.js LTS and npm. On Linux,
 install OpenBSD netcat (`sudo apt install netcat-openbsd` on Debian) and make
