@@ -49,6 +49,40 @@ Pi uses its built-in MCP support. Do not load `pi-mcp-adapter` alongside it.
    authorization in your browser when requested by Workspace tools, then test
    inbox, file, document, and calendar reads.
 
+## Signed-in Chrome
+
+`chrome-user-profile` uses the [Playwright extension](https://chromewebstore.google.com/detail/playwright-extension/mmlmfjhmonkocbjadbfplnigmagldckm)
+in Chrome's Default profile. Keep `chrome-isolated` for public pages and
+unauthenticated tests. Chrome's remote debugging setting is not required.
+
+1. Apply the dotfiles overlay. With Node.js 20+ installed, run
+   `npm ci --prefix "$HOME/.local/share/playwright-mcp" --ignore-scripts`.
+2. Install the extension and open **Manage clients**. Store just the value of
+   `PLAYWRIGHT_MCP_EXTENSION_TOKEN` at the password prompt, not the variable name.
+   Do not put it in JSON, shell history, or a shared environment.
+
+   macOS Keychain:
+
+   ```sh
+   security add-generic-password -U -s pi-playwright-mcp -a "$(id -un)" -w
+   ```
+
+   Linux desktop keyring (requires `secret-tool`):
+
+   ```sh
+   secret-tool store --label='Pi Playwright MCP' service pi-playwright-mcp account "$(id -un)"
+   ```
+
+3. Reload Pi in T3 or Herdr and call `browser_tabs` with action `list`.
+   Each client starts with a new tab in the background. Drag an existing tab
+   into its group to share it. Tab groups do not isolate cookies or logins.
+
+The launcher checks `T3CODE_THREAD_ID` or `HERDR_ENV=1` before reading the token.
+This prevents accidental use, not access by other processes running as you.
+Treat the token as access to your signed-in profile. To revoke access,
+disconnect clients in the extension and rotate the token. To reconnect,
+update the keyring and reload Pi.
+
 ## Local configuration and migration
 
 The shared template defines the read-only Workspace command. The complete runtime
