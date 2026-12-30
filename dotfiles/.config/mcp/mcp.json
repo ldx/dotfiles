@@ -1,8 +1,9 @@
 {
   "mcpServers": {
     "chrome-user-profile": {
-      "command": "npx",
-      "args": ["-y", "chrome-devtools-mcp@latest", "--autoConnect"]
+      "command": "/bin/sh",
+      "args": ["~/.local/share/playwright-mcp/connect.sh"],
+      "description": "Playwright in the signed-in Chrome profile. Use only for authorized tasks. Each session controls its own tabs."
     },
     "chrome-isolated": {
       "command": "npx",
